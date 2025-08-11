@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,6 +15,20 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body style={{ fontFamily: "Roboto, Gidole, sans-serif" }}>
+        <Image
+          src="/background_top.svg"
+          alt=""
+          width={514}
+          height={200}
+          className="absolute top-0 right-0"
+        />
+        <Image
+          src="/background_bottom.svg"
+          alt=""
+          width={514}
+          height={200}
+          className="absolute bottom-0 left-0 "
+        />
         {children}
       </body>
     </html>
