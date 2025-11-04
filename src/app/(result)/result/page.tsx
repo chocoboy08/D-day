@@ -3,15 +3,16 @@ import dayjs from "dayjs";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function ResultPage({
+export default async function ResultPage({
   searchParams,
 }: {
-  searchParams: { date?: string };
+  searchParams: Promise<{ date?: string }>;
 }) {
+  const params = await searchParams;
   let daysLeft = 0;
 
-  if (searchParams.date) {
-    const targetDate = dayjs(searchParams.date);
+  if (params.date) {
+    const targetDate = dayjs(params.date);
     const today = dayjs();
     daysLeft = targetDate.diff(today, "day");
   }
