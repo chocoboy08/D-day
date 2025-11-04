@@ -14,20 +14,22 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body style={{ fontFamily: "Roboto, Gidole, sans-serif" }}>
+      <body className="min-h-screen relative">
         <Image
           src="/background_top.svg"
           alt=""
           width={514}
-          height={200}
-          className="absolute top-0 right-0"
+          height={460}
+          className="absolute top-0 right-0 object-contain"
+          style={{ maxWidth: "26.77vw", height: "auto" }}
         />
         <Image
           src="/background_bottom.svg"
           alt=""
-          width={514}
-          height={200}
-          className="absolute bottom-0 left-0 "
+          width={525}
+          height={425}
+          className="absolute bottom-0 left-0 object-contain"
+          style={{ maxWidth: "27.34vw", height: "auto" }}
         />
         {children}
       </body>
